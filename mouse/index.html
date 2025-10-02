@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Mouse</title>
+    <style>
+        #circle{
+            background-color: black;
+            height: 100px;
+            width: 100px;
+            border-radius: 50%;
+            position: absolute;
+            /* translate: (); */
+            transform: translate(-50px,-50px);
+        }
+        #square{
+            background-color: pink;
+            height: 500px;
+            width: 500px;
+            /* border-radius: 50%; */
+            /* position: absolute; */
+            /* translate: (); */
+            /* transform: translate(-50px,-50px); */
+        }
+    </style>
+</head>
+<body>
+    <div id="circle"></div>
+    <div id="square"></div>
+</body>
+<script>
+    document.addEventListener("mousemove",(e)=>{
+        let x = e.clientX;
+        let y = e.clientY;
+        // console.log(x + " " + y)
+        let circle = document.getElementById("circle")
+        circle.style.top = `${y}px`;
+        circle.style.left = `${x}px`;
+        // circle.style.transform = `translate(-50px,-50px)`;
+        const circleSize = circle.offsetWidth;
+        console.log(circleSize)
+        const offset = circleSize / 2;
+        circle.style.transform = `translate(-${offset}px, -${offset}px)`;
+        let square = document.querySelector("#square");
+        if(square.offsetWidth >= x-50 && square.offsetHeight >= y-50){
+            circle.style.backgroundColor = "blue"
+        }
+        else { 
+            circle.style.backgroundColor = "black"
+        }
+    })
+
+</script>
+</html>
